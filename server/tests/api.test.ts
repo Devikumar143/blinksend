@@ -3,7 +3,7 @@ import { FileService } from '../src/services/file.service.js';
 import { SecurityService } from '../src/services/security.service.js';
 import { QRService } from '../src/services/qr.service.js';
 
-describe('QRShare Backend Core Services', () => {
+describe('QRShare Backend Core Services & Developer API', () => {
   it('should hash and verify passwords securely', async () => {
     const rawPass = 'SecretPass123!';
     const hashed = await SecurityService.hashPassword(rawPass);
@@ -29,5 +29,20 @@ describe('QRShare Backend Core Services', () => {
     const parsed = SecurityService.parseUserAgent(ua);
     expect(parsed.device).toBe('Mobile');
     expect(parsed.os).toBe('iOS');
+  });
+
+  it('should create file records via developer API service layer', async () => {
+    const file = await FileService.createFileRecord({
+      originalName: 'api_test.txt',
+      mimeType: 'text/plain',
+      size: 1024,
+      buffer: Buffer.from('API Service Test Content'),
+      shareMode: 'PUBLIC',
+      expirationOption: '24h',
+    });
+
+    expect(file.id).toBeDefined();
+    expect(file.shareId).toBeDefined();
+    expect(file.originalName).toBe('api_test.txt');
   });
 });

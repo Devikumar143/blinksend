@@ -5,6 +5,7 @@ import { DragDropUpload } from './components/upload/DragDropUpload';
 import { LiveScanTracker } from './components/tracking/LiveScanTracker';
 import { FileManager } from './components/files/FileManager';
 import { AnalyticsDashboard } from './components/analytics/AnalyticsDashboard';
+import { DeveloperHub } from './components/developer/DeveloperHub';
 import { PublicFileView } from './components/share/PublicFileView';
 import { QRCustomizerModal } from './components/qr/QRCustomizerModal';
 import { FileItem } from './types';
@@ -60,6 +61,7 @@ export const App: React.FC = () => {
 
             {activeTab === 'files' && <FileManager />}
             {activeTab === 'analytics' && <AnalyticsDashboard />}
+            {activeTab === 'developer' && <DeveloperHub />}
 
             {activeTab === 'notifications' && (
               <div className="max-w-2xl mx-auto glass-panel p-6 rounded-2xl border border-zinc-800 space-y-4">

@@ -14,6 +14,7 @@ import fileRoutes from './routes/file.routes.js';
 import qrRoutes from './routes/qr.routes.js';
 import analyticsRoutes from './routes/analytics.routes.js';
 import adminRoutes from './routes/admin.routes.js';
+import v1Routes from './routes/v1.routes.js';
 
 const app = express();
 const server = http.createServer(app);
@@ -55,6 +56,7 @@ app.use('/api/files', fileRoutes);
 app.use('/api/qr', qrRoutes);
 app.use('/api/analytics', analyticsRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/v1', v1Routes);
 
 // Health & System Network Info endpoint
 app.get('/api/health', (_req, res) => {

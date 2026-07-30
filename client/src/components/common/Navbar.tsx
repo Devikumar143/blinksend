@@ -1,5 +1,5 @@
 import React from 'react';
-import { QrCode, Sun, Moon, BarChart3, FolderGit2, UploadCloud, Bell } from 'lucide-react';
+import { QrCode, Sun, Moon, BarChart3, FolderGit2, UploadCloud, Bell, Code } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
 import { useSocketContext } from '../../context/SocketContext';
 
@@ -36,6 +36,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab }) => {
             { id: 'upload', label: 'Upload', icon: UploadCloud },
             { id: 'files', label: 'My Files', icon: FolderGit2 },
             { id: 'analytics', label: 'Analytics', icon: BarChart3 },
+            { id: 'developer', label: 'API & SDK', icon: Code },
           ].map((tab) => {
             const Icon = tab.icon;
             const isActive = activeTab === tab.id;
