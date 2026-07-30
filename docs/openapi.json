@@ -1,0 +1,94 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "QRShare Real-Time File Sharing API",
+    "version": "1.0.0",
+    "description": "Production-grade RESTful API endpoints for secure file sharing, instant QR generation, real-time telemetry, and access authorization."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:5000/api",
+      "description": "Development Server"
+    }
+  ],
+  "paths": {
+    "/auth/login": {
+      "post": {
+        "summary": "Authenticate user",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": { "type": "string" },
+                  "password": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Login successful" }
+        }
+      }
+    },
+    "/files/upload": {
+      "post": {
+        "summary": "Upload file & generate QR share ID",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "file": { "type": "string", "format": "binary" },
+                  "shareMode": { "type": "string", "enum": ["PUBLIC", "PRIVATE"] },
+                  "expirationOption": { "type": "string" },
+                  "password": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "File created" }
+        }
+      }
+    },
+    "/files/share/{shareId}": {
+      "get": {
+        "summary": "Retrieve file metadata by share ID",
+        "parameters": [
+          { "name": "shareId", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "File metadata details" }
+        }
+      }
+    },
+    "/qr/generate": {
+      "get": {
+        "summary": "Generate custom QR code",
+        "parameters": [
+          { "name": "shareId", "in": "query", "schema": { "type": "string" } },
+          { "name": "darkColor", "in": "query", "schema": { "type": "string" } },
+          { "name": "lightColor", "in": "query", "schema": { "type": "string" } },
+          { "name": "format", "in": "query", "schema": { "type": "string", "enum": ["png", "svg"] } }
+        ],
+        "responses": {
+          "200": { "description": "QR image or Data URL" }
+        }
+      }
+    },
+    "/analytics/summary": {
+      "get": {
+        "summary": "Get system analytics summary & scan telemetry",
+        "responses": {
+          "200": { "description": "Analytics summary metrics" }
+        }
+      }
+    }
+  }
+}
