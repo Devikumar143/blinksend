@@ -3,7 +3,7 @@ import { FileService } from '../src/services/file.service.js';
 import { SecurityService } from '../src/services/security.service.js';
 import { QRService } from '../src/services/qr.service.js';
 
-describe('QRShare Backend Core Services & Developer API', () => {
+describe('BlinkSend Backend Core Services & Developer API', () => {
   it('should hash and verify passwords securely', async () => {
     const rawPass = 'SecretPass123!';
     const hashed = await SecurityService.hashPassword(rawPass);
@@ -13,7 +13,7 @@ describe('QRShare Backend Core Services & Developer API', () => {
   });
 
   it('should generate valid QR code data URLs', async () => {
-    const dataUrl = await QRService.generateDataURL('https://qrshare.io/share/demo-123');
+    const dataUrl = await QRService.generateDataURL('https://blinksend.io/share/demo-123');
     expect(dataUrl).toContain('data:image/png;base64');
   });
 

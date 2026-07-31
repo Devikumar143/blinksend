@@ -1,7 +1,7 @@
 {
-  "name": "qrshare-server",
+  "name": "blinksend-server",
   "version": "1.0.0",
-  "description": "Backend service for QRShare Platform",
+  "description": "Backend service for BlinkSend Platform",
   "main": "dist/app.js",
   "scripts": {
     "dev": "tsx watch src/app.ts",

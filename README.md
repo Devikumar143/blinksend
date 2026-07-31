@@ -1,6 +1,6 @@
-# QRShare — Real-Time QR File Sharing Platform & Developer API 🚀
+# BlinkSend — Real-Time QR File Sharing Platform & Developer API 🚀
 
-**QRShare** is a production-ready, minimalist full-stack web platform and Developer API Service built for instant file sharing, dynamic high-resolution QR code generation, real-time WebSocket telemetry scan tracking, and direct mobile downloads.
+**BlinkSend** is a production-ready, minimalist full-stack web platform and Developer API Service built for instant file sharing, dynamic high-resolution QR code generation, real-time WebSocket telemetry scan tracking, and direct mobile downloads.
 
 ---
 
@@ -13,7 +13,7 @@
   - Custom link expiration timers (`1 hour`, `24 hours`, `7 days`, `30 days`, `Never`).
   - Optional password protection.
 - 📱 **Instant Direct Mobile Download**:
-  - When scanned with a mobile phone camera, QRShare logs live telemetry and automatically initiates the file download stream within **400ms**!
+  - When scanned with a mobile phone camera, BlinkSend logs live telemetry and automatically initiates the file download stream within **400ms**!
 - 🎨 **Minimalist QR Studio**:
   - Vector SVG and high-res PNG QR generation.
   - Custom foreground/background color pickers, quiet zone margins, brand badge overlay, and 1-click print layout.
@@ -28,13 +28,13 @@
 
 ## 🔌 Developer API Service & SDK Documentation (`/api/v1`)
 
-Integrate QRShare file upload, QR generation, and real-time telemetry directly into your Node.js, Python, cURL, or Web applications.
+Integrate BlinkSend file upload, QR generation, and real-time telemetry directly into your Node.js, Python, cURL, or Web applications.
 
 ### 🔑 Authentication Header
 All developer API endpoints require an API Key passed in the `X-API-Key` header or `api_key` query parameter:
 
 ```http
-X-API-Key: qrs_live_YOUR_API_KEY
+X-API-Key: bs_live_YOUR_API_KEY
 ```
 
 Generate a free API key programmatically or via the **API & SDK** tab on the website interface:
@@ -51,7 +51,7 @@ curl -X POST https://your-domain.com/api/v1/keys/generate
 `POST /api/v1/files/upload`
 
 **Headers:**
-`X-API-Key: qrs_live_...`
+`X-API-Key: bs_live_...`
 
 **Form-Data Body Parameters:**
 - `file` (File, required): The binary file to upload.
@@ -84,7 +84,7 @@ curl -X POST https://your-domain.com/api/v1/keys/generate
 #### 2. Query File Metadata & Scan Telemetry
 `GET /api/v1/files/:shareId`
 
-**Headers:** `X-API-Key: qrs_live_...`
+**Headers:** `X-API-Key: bs_live_...`
 
 **Sample Response (`200 OK`):**
 ```json
@@ -118,7 +118,7 @@ curl -X POST https://your-domain.com/api/v1/keys/generate
 #### 4. Fetch Scan Telemetry Records
 `GET /api/v1/telemetry/:shareId`
 
-**Headers:** `X-API-Key: qrs_live_...`
+**Headers:** `X-API-Key: bs_live_...`
 
 ---
 
@@ -128,7 +128,7 @@ curl -X POST https://your-domain.com/api/v1/keys/generate
 ```bash
 # Upload File & Get QR Links
 curl -X POST https://your-domain.com/api/v1/files/upload \
-  -H "X-API-Key: qrs_live_YOUR_KEY" \
+  -H "X-API-Key: bs_live_YOUR_KEY" \
   -F "file=@/path/to/report.pdf" \
   -F "shareMode=PUBLIC" \
   -F "expirationOption=7d"
@@ -151,7 +151,7 @@ async function shareFile() {
   const res = await fetch('https://your-domain.com/api/v1/files/upload', {
     method: 'POST',
     headers: {
-      'X-API-Key': 'qrs_live_YOUR_KEY',
+      'X-API-Key': 'bs_live_YOUR_KEY',
       ...form.getHeaders(),
     },
     body: form,
@@ -169,7 +169,7 @@ shareFile();
 ```python
 import requests
 
-API_KEY = "qrs_live_YOUR_KEY"
+API_KEY = "bs_live_YOUR_KEY"
 URL = "https://your-domain.com/api/v1/files/upload"
 
 files = {'file': open('report.pdf', 'rb')}
@@ -192,7 +192,7 @@ async function uploadAndGetQR(file) {
   const res = await fetch('https://your-domain.com/api/v1/files/upload', {
     method: 'POST',
     headers: {
-      'X-API-Key': 'qrs_live_YOUR_KEY',
+      'X-API-Key': 'bs_live_YOUR_KEY',
     },
     body: formData,
   });

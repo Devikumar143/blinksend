@@ -1,7 +1,7 @@
 {
   "openapi": "3.0.0",
   "info": {
-    "title": "QRShare Real-Time File Sharing API",
+    "title": "BlinkSend Real-Time File Sharing API",
     "version": "1.0.0",
     "description": "Production-grade RESTful API endpoints for secure file sharing, instant QR generation, real-time telemetry, and access authorization."
   },
@@ -36,7 +36,7 @@
     },
     "/files/upload": {
       "post": {
-        "summary": "Upload file & generate QR share ID",
+        "summary": "Upload file & generate BlinkSend share ID",
         "requestBody": {
           "content": {
             "multipart/form-data": {

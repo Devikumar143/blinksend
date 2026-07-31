@@ -45,11 +45,11 @@ export const DeveloperHub: React.FC = () => {
     setTimeout(() => setCopiedKey(false), 2000);
   };
 
-  const currentKeyStr = apiKey || 'qrs_live_YOUR_API_KEY_HERE';
+  const currentKeyStr = apiKey || 'bs_live_YOUR_API_KEY_HERE';
   const baseUrl = window.location.origin;
 
   const codeSnippets = {
-    curl: `# 1. Upload File & Generate QR Share ID
+    curl: `# 1. Upload File & Generate BlinkSend Share ID
 curl -X POST ${baseUrl}/api/v1/files/upload \\
   -H "X-API-Key: ${currentKeyStr}" \\
   -F "file=@/path/to/document.pdf" \\
@@ -135,7 +135,7 @@ async function uploadAndGetQR(file) {
     formData.append('shareMode', sandboxMode);
 
     try {
-      const activeKey = apiKey || 'qrs_live_demo_key';
+      const activeKey = apiKey || 'bs_live_demo_key';
       const res = await fetch('/api/v1/files/upload', {
         method: 'POST',
         headers: {
@@ -162,7 +162,7 @@ async function uploadAndGetQR(file) {
               <Zap className="w-3 h-3 text-emerald-400" /> Developer API & SDK v1.0
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-zinc-100">
-              Integrate QRShare into Your Applications
+              Integrate BlinkSend into Your Applications
             </h2>
             <p className="text-xs sm:text-sm text-zinc-400 mt-1 max-w-xl">
               Programmatically upload files, generate vector SVG/PNG QR codes, and receive telemetry events in your Node.js, Python, or Web projects.
@@ -322,7 +322,7 @@ async function uploadAndGetQR(file) {
                 <td className="py-2.5 px-3 font-bold text-emerald-400">POST</td>
                 <td className="py-2.5 px-3">/api/v1/files/upload</td>
                 <td className="py-2.5 px-3 text-zinc-400">X-API-Key</td>
-                <td className="py-2.5 px-3 font-sans">Upload file & generate QR share token</td>
+                <td className="py-2.5 px-3 font-sans">Upload file & generate BlinkSend share token</td>
               </tr>
               <tr>
                 <td className="py-2.5 px-3 font-bold text-sky-400">GET</td>

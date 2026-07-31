@@ -1,7 +1,7 @@
 const API_BASE = '/api';
 
 export async function request<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
-  const token = localStorage.getItem('qrshare_token');
+  const token = localStorage.getItem('blinksend_token') || localStorage.getItem('qrshare_token');
   const headers: Record<string, string> = {
     ...(options.headers as Record<string, string>),
   };

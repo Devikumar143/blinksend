@@ -1,5 +1,5 @@
 {
-  "name": "qrshare",
+  "name": "blinksend",
   "version": "1.0.0",
   "description": "Real-Time QR File Sharing Platform - Modern, Secure, and Scalable SaaS Application",
   "main": "server/src/app.ts",
@@ -17,6 +17,6 @@
   "devDependencies": {
     "concurrently": "^8.2.2"
   },
-  "author": "QRShare Team",
+  "author": "BlinkSend Team",
   "license": "MIT"
 }

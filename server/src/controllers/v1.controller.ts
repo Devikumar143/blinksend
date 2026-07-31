@@ -9,7 +9,7 @@ import { SecurityService } from '../services/security.service.js';
 export class V1Controller {
   // Generate a new Developer API Key
   static generateApiKey(_req: Request, res: Response) {
-    const apiKey = `qrs_live_${uuidv4().replace(/-/g, '')}`;
+    const apiKey = `bs_live_${uuidv4().replace(/-/g, '')}`;
     return res.status(201).json({
       message: 'Developer API Key generated successfully',
       apiKey,

@@ -26,7 +26,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab }) => {
             <QrCode className="w-4 h-4" />
           </div>
           <span className="font-bold text-base tracking-tight text-zinc-900 dark:text-zinc-100">
-            QRShare
+            BlinkSend
           </span>
         </div>
 

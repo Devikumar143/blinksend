@@ -11,7 +11,11 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [theme, setTheme] = useState<Theme>(() => {
-    return (localStorage.getItem('qrshare_theme') as Theme) || 'dark';
+    return (
+      (localStorage.getItem('blinksend_theme') as Theme) ||
+      (localStorage.getItem('qrshare_theme') as Theme) ||
+      'dark'
+    );
   });
 
   useEffect(() => {
@@ -23,7 +27,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       root.classList.add('light');
       root.classList.remove('dark');
     }
-    localStorage.setItem('qrshare_theme', theme);
+    localStorage.setItem('blinksend_theme', theme);
   }, [theme]);
 
   const toggleTheme = () => {

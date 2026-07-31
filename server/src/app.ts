@@ -63,7 +63,7 @@ app.get('/api/health', (_req, res) => {
   const localIp = getLocalIp();
   res.json({
     status: 'OK',
-    service: 'QRShare Engine',
+    service: 'BlinkSend Engine',
     localIp,
     lanClientUrl: `http://${localIp}:5173`,
     timestamp: new Date().toISOString(),
@@ -76,7 +76,7 @@ app.use(express.static(clientBuildPath));
 app.get('*', (_req, res) => {
   res.sendFile(path.join(clientBuildPath, 'index.html'), (err) => {
     if (err) {
-      res.status(200).send('QRShare Backend Server is active.');
+      res.status(200).send('BlinkSend Backend Server is active.');
     }
   });
 });
@@ -84,7 +84,7 @@ app.get('*', (_req, res) => {
 if (process.env.NODE_ENV !== 'test') {
   server.listen(Number(ENV.PORT), '0.0.0.0', () => {
     const localIp = getLocalIp();
-    console.log(`🚀 [QRShare Server] Running on http://localhost:${ENV.PORT}`);
+    console.log(`🚀 [BlinkSend Server] Running on http://localhost:${ENV.PORT}`);
     console.log(`📡 [LAN Access] Phones on Wi-Fi can connect via http://${localIp}:${ENV.PORT}`);
     console.log(`⚡ [WebSocket] Active and listening for live QR scans on 0.0.0.0`);
   });

@@ -90,7 +90,7 @@ export const PublicFileView: React.FC<PublicFileViewProps> = ({ shareId }) => {
   };
 
   if (loading) {
-    return <div className="py-20 text-center text-zinc-400 text-xs font-mono">Scanning QRShare link...</div>;
+    return <div className="py-20 text-center text-zinc-400 text-xs font-mono">Scanning BlinkSend link...</div>;
   }
 
   if (error || !file) {
@@ -114,7 +114,7 @@ export const PublicFileView: React.FC<PublicFileViewProps> = ({ shareId }) => {
             <div className="w-7 h-7 rounded-lg bg-zinc-100 text-zinc-900 flex items-center justify-center font-bold">
               <QrCode className="w-4 h-4" />
             </div>
-            <span className="font-bold text-sm text-zinc-100">QRShare</span>
+            <span className="font-bold text-sm text-zinc-100">BlinkSend</span>
           </div>
           <span className="text-[11px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full">
             Instant Direct Transfer

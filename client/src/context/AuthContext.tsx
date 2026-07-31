@@ -15,7 +15,9 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
-  const [token, setToken] = useState<string | null>(() => localStorage.getItem('qrshare_token'));
+  const [token, setToken] = useState<string | null>(
+    () => localStorage.getItem('blinksend_token') || localStorage.getItem('qrshare_token')
+  );
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -26,6 +28,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           setUser(res.user);
         })
         .catch(() => {
+          localStorage.removeItem('blinksend_token');
           localStorage.removeItem('qrshare_token');
           setToken(null);
           setUser(null);
@@ -37,12 +40,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, [token]);
 
   const login = (newToken: string, newUser: User) => {
-    localStorage.setItem('qrshare_token', newToken);
+    localStorage.setItem('blinksend_token', newToken);
     setToken(newToken);
     setUser(newUser);
   };
 
   const logout = () => {
+    localStorage.removeItem('blinksend_token');
     localStorage.removeItem('qrshare_token');
     setToken(null);
     setUser(null);
