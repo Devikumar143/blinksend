@@ -1,4 +1,9 @@
-const BACKEND_URL = import.meta.env.VITE_API_URL || '';
+const BACKEND_URL =
+  import.meta.env.VITE_API_URL ||
+  (typeof window !== 'undefined' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1'
+    ? 'https://blinksend-1.onrender.com'
+    : '');
+
 const API_BASE = `${BACKEND_URL}/api`;
 
 export async function request<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
