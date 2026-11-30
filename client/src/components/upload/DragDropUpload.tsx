@@ -278,6 +278,10 @@ export const DragDropUpload: React.FC<DragDropUploadProps> = ({ onUploadSuccess 
 
                   {item.status === 'COMPLETED' ? (
                     <span className="text-emerald-400 font-bold text-[11px]">Uploaded</span>
+                  ) : item.status === 'ERROR' ? (
+                    <span className="text-rose-400 font-semibold text-[11px]" title={item.error}>
+                      Upload Failed (Backend offline)
+                    </span>
                   ) : item.status === 'QUEUED' ? (
                     <button
                       onClick={() => startUpload(item)}
