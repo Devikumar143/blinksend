@@ -1,10 +1,10 @@
-const BACKEND_URL =
+export const BACKEND_URL =
   import.meta.env.VITE_API_URL ||
   (typeof window !== 'undefined' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1'
     ? 'https://blinksend-1.onrender.com'
     : '');
 
-const API_BASE = `${BACKEND_URL}/api`;
+export const API_BASE = `${BACKEND_URL}/api`;
 
 export async function request<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
   const token = localStorage.getItem('blinksend_token') || localStorage.getItem('qrshare_token');
@@ -82,4 +82,18 @@ export const api = {
   getAdminOverview: () => request<{ metrics: any; systemLogs: any[] }>('/admin/overview'),
   getAdminUsers: () => request<{ users: any[] }>('/admin/users'),
   adminDeleteFile: (id: string) => request<{ message: string }>(`/admin/files/${id}`, { method: 'DELETE' }),
+
+  // Developer API V1
+  generateApiKey: () =>
+    request<{ apiKey: string; rateLimit: string }>('/v1/keys/generate', {
+      method: 'POST',
+    }),
+  uploadFileV1: (formData: FormData, apiKey: string) =>
+    request<any>('/v1/files/upload', {
+      method: 'POST',
+      headers: {
+        'X-API-Key': apiKey,
+      },
+      body: formData,
+    }),
 };

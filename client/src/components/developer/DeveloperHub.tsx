@@ -14,7 +14,7 @@ import {
   ShieldCheck,
   Zap,
 } from 'lucide-react';
-import { api } from '../../services/api';
+import { api, BACKEND_URL } from '../../services/api';
 
 export const DeveloperHub: React.FC = () => {
   const [apiKey, setApiKey] = useState<string>('');
@@ -30,11 +30,13 @@ export const DeveloperHub: React.FC = () => {
 
   const generateNewKey = async () => {
     try {
-      const res = await fetch('/api/v1/keys/generate', { method: 'POST' });
-      const data = await res.json();
+      setLoading(true);
+      const data = await api.generateApiKey();
       setApiKey(data.apiKey);
     } catch (err) {
-      console.error(err);
+      console.error('Failed to generate API key:', err);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -46,7 +48,7 @@ export const DeveloperHub: React.FC = () => {
   };
 
   const currentKeyStr = apiKey || 'bs_live_YOUR_API_KEY_HERE';
-  const baseUrl = window.location.origin;
+  const baseUrl = BACKEND_URL || window.location.origin;
 
   const codeSnippets = {
     curl: `# 1. Upload File & Generate BlinkSend Share ID
@@ -136,14 +138,7 @@ async function uploadAndGetQR(file) {
 
     try {
       const activeKey = apiKey || 'bs_live_demo_key';
-      const res = await fetch('/api/v1/files/upload', {
-        method: 'POST',
-        headers: {
-          'X-API-Key': activeKey,
-        },
-        body: formData,
-      });
-      const data = await res.json();
+      const data = await api.uploadFileV1(formData, activeKey);
       setSandboxRes(data);
     } catch (err: any) {
       setSandboxRes({ error: err.message });
