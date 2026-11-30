@@ -15,9 +15,13 @@ import qrRoutes from './routes/qr.routes.js';
 import analyticsRoutes from './routes/analytics.routes.js';
 import adminRoutes from './routes/admin.routes.js';
 import v1Routes from './routes/v1.routes.js';
+import { PostgresDatabase } from './database/postgres.js';
 
 const app = express();
 const server = http.createServer(app);
+
+// Initialize database connection
+PostgresDatabase.init().catch(console.error);
 
 // Helper function to detect local network IP (IPv4)
 export function getLocalIp(): string {
@@ -64,6 +68,7 @@ app.get('/api/health', (_req, res) => {
   res.json({
     status: 'OK',
     service: 'BlinkSend Engine',
+    database: PostgresDatabase.status,
     localIp,
     lanClientUrl: `http://${localIp}:5173`,
     timestamp: new Date().toISOString(),

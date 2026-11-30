@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { FileService } from '../src/services/file.service.js';
 import { SecurityService } from '../src/services/security.service.js';
 import { QRService } from '../src/services/qr.service.js';
+import { db } from '../src/database/db.js';
 
 describe('BlinkSend Backend Core Services & Developer API', () => {
   it('should hash and verify passwords securely', async () => {
@@ -44,5 +45,39 @@ describe('BlinkSend Backend Core Services & Developer API', () => {
     expect(file.id).toBeDefined();
     expect(file.shareId).toBeDefined();
     expect(file.originalName).toBe('api_test.txt');
+  });
+
+  it('should register, lookup, update usage and revoke API keys in database', () => {
+    const testKey = 'bs_live_test_key_12345';
+    
+    // Register
+    db.saveApiKey({
+      id: 'key-1',
+      key: testKey,
+      name: 'Test Key',
+      rateLimitPer15Min: 500,
+      usageCount: 0,
+      status: 'ACTIVE',
+      lastUsedAt: null,
+      createdAt: new Date().toISOString(),
+      expiresAt: null,
+    });
+
+    // Lookup
+    const record = db.getApiKey(testKey);
+    expect(record).toBeDefined();
+    expect(record?.status).toBe('ACTIVE');
+    expect(record?.usageCount).toBe(0);
+
+    // Increment Usage
+    db.incrementApiKeyUsage(testKey);
+    const updated = db.getApiKey(testKey);
+    expect(updated?.usageCount).toBe(1);
+    expect(updated?.lastUsedAt).not.toBeNull();
+
+    // Revoke
+    const revoked = db.revokeApiKey(testKey);
+    expect(revoked).toBe(true);
+    expect(db.getApiKey(testKey)?.status).toBe('REVOKED');
   });
 });

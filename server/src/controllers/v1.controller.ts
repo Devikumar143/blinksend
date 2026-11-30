@@ -8,14 +8,57 @@ import { SecurityService } from '../services/security.service.js';
 
 export class V1Controller {
   // Generate a new Developer API Key
-  static generateApiKey(_req: Request, res: Response) {
+  static generateApiKey(req: Request, res: Response) {
     const apiKey = `bs_live_${uuidv4().replace(/-/g, '')}`;
+    const name = (req.body?.name as string) || 'Default Developer Key';
+
+    db.saveApiKey({
+      id: uuidv4(),
+      key: apiKey,
+      name,
+      rateLimitPer15Min: 500,
+      usageCount: 0,
+      status: 'ACTIVE',
+      lastUsedAt: null,
+      createdAt: new Date().toISOString(),
+      expiresAt: null,
+    });
+
     return res.status(201).json({
-      message: 'Developer API Key generated successfully',
+      message: 'Developer API Key generated and registered successfully in database',
       apiKey,
       rateLimit: '500 requests / 15 min',
       documentation: '/#developer',
     });
+  }
+
+  // Get current API Key details and usage
+  static getKeyDetails(req: any, res: Response) {
+    if (!req.apiKeyRecord) {
+      return res.status(404).json({ error: 'API Key record not found' });
+    }
+    return res.json({
+      key: req.apiKeyRecord.key,
+      name: req.apiKeyRecord.name,
+      status: req.apiKeyRecord.status,
+      usageCount: req.apiKeyRecord.usageCount,
+      rateLimitPer15Min: req.apiKeyRecord.rateLimitPer15Min,
+      lastUsedAt: req.apiKeyRecord.lastUsedAt,
+      createdAt: req.apiKeyRecord.createdAt,
+    });
+  }
+
+  // Revoke an API Key
+  static revokeKey(req: any, res: Response) {
+    const key = req.apiKeyRecord?.key || req.body?.key;
+    if (!key) {
+      return res.status(400).json({ error: 'Key to revoke is required' });
+    }
+    const revoked = db.revokeApiKey(key);
+    if (!revoked) {
+      return res.status(404).json({ error: 'Key not found' });
+    }
+    return res.json({ message: 'API key successfully revoked' });
   }
 
   // Programmatic File Upload Endpoint

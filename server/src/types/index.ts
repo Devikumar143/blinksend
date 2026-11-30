@@ -103,3 +103,16 @@ export interface AnalyticsSummary {
   scansByBrowser: Record<string, number>;
   scansByCountry: Record<string, number>;
 }
+
+export interface ApiKeyRecord {
+  id: string;
+  key: string;
+  name: string;
+  userId?: string;
+  rateLimitPer15Min: number;
+  usageCount: number;
+  status: 'ACTIVE' | 'REVOKED';
+  lastUsedAt: string | null;
+  createdAt: string;
+  expiresAt: string | null;
+}

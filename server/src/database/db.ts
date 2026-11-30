@@ -1,11 +1,12 @@
 import fs from 'fs';
 import path from 'path';
-import { User, FileItem, ScanRecord, AccessRequest, NotificationItem } from '../types/index.js';
+import { User, FileItem, ScanRecord, AccessRequest, NotificationItem, ApiKeyRecord } from '../types/index.js';
 
 const DB_FILE = path.join(process.cwd(), 'data_store.json');
 
 interface DatabaseSchema {
   users: User[];
+  apiKeys: ApiKeyRecord[];
   files: FileItem[];
   scans: ScanRecord[];
   accessRequests: AccessRequest[];
@@ -15,6 +16,7 @@ interface DatabaseSchema {
 
 const defaultSchema: DatabaseSchema = {
   users: [],
+  apiKeys: [],
   files: [],
   scans: [],
   accessRequests: [],
@@ -36,6 +38,7 @@ class Database {
         const parsed = JSON.parse(raw);
         return {
           users: parsed.users || [],
+          apiKeys: parsed.apiKeys || [],
           files: parsed.files || [],
           scans: parsed.scans || [],
           accessRequests: parsed.accessRequests || [],
@@ -53,6 +56,7 @@ class Database {
   public clearAllData(): void {
     this.data = {
       users: [],
+      apiKeys: [],
       files: [],
       scans: [],
       accessRequests: [],
@@ -182,6 +186,49 @@ class Database {
     this.saveData();
   }
 
+  // API Keys
+  getApiKeys(): ApiKeyRecord[] {
+    return this.data.apiKeys || [];
+  }
+
+  getApiKey(key: string): ApiKeyRecord | undefined {
+    return (this.data.apiKeys || []).find((k) => k.key === key);
+  }
+
+  saveApiKey(apiKey: ApiKeyRecord): ApiKeyRecord {
+    if (!this.data.apiKeys) this.data.apiKeys = [];
+    const idx = this.data.apiKeys.findIndex((k) => k.key === apiKey.key);
+    if (idx >= 0) {
+      this.data.apiKeys[idx] = apiKey;
+    } else {
+      this.data.apiKeys.push(apiKey);
+    }
+    this.saveData();
+    return apiKey;
+  }
+
+  incrementApiKeyUsage(key: string): ApiKeyRecord | undefined {
+    if (!this.data.apiKeys) return undefined;
+    const record = this.data.apiKeys.find((k) => k.key === key);
+    if (record) {
+      record.usageCount = (record.usageCount || 0) + 1;
+      record.lastUsedAt = new Date().toISOString();
+      this.saveData();
+    }
+    return record;
+  }
+
+  revokeApiKey(key: string): boolean {
+    if (!this.data.apiKeys) return false;
+    const record = this.data.apiKeys.find((k) => k.key === key);
+    if (record) {
+      record.status = 'REVOKED';
+      this.saveData();
+      return true;
+    }
+    return false;
+  }
+
   // Bandwidth tracking
   addBandwidth(bytes: number): void {
     this.data.bandwidthUsedBytes = (this.data.bandwidthUsedBytes || 0) + bytes;
@@ -194,5 +241,4 @@ class Database {
 }
 
 export const db = new Database();
-// Clean data store on boot if requested
-db.clearAllData();
+

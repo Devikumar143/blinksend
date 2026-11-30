@@ -9,6 +9,10 @@ const router = Router();
 // Public endpoint to generate an API key
 router.post('/keys/generate', V1Controller.generateApiKey);
 
+// Key Status and Revocation Endpoints
+router.get('/keys/me', apiKeyMiddleware as any, V1Controller.getKeyDetails as any);
+router.post('/keys/revoke', apiKeyMiddleware as any, V1Controller.revokeKey as any);
+
 // Developer API Endpoints (Requires X-API-Key Header)
 router.post(
   '/files/upload',
